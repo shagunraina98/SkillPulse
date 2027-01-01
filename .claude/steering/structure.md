@@ -6,7 +6,7 @@ backend/
   handlers/            skills.go, logs.go, dashboard.go (also /health)
   models/skill.go      All structs: entities and request bodies
   database/db.go       Global `database.DB`, connect with 30 retries, env config
-  Dockerfile           Multi-stage build; runs `go mod tidy` inside the build
+  Dockerfile           Multi-stage build; dependencies come from go.mod and go.sum
 frontend/              index.html, css/style.css, js/app.js (no build step)
 nginx/nginx.conf       Static files + proxy of /api/ and /health to backend:8080
 mysql/init.sql         Schema and seed data
