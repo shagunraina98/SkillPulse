@@ -48,3 +48,30 @@ func TestCreateSkillRequestMinimumTargetHours(t *testing.T) {
 		{"negative", `{"name":"Go","target_hours":-1}`, false},
 	})
 }
+
+func TestCreateLogRequestMaximumHours(t *testing.T) {
+	checkBinding[CreateLogRequest](t, []bindCase{
+		{"at limit", `{"hours":24,"log_date":"2026-08-16"}`, true},
+		{"just over limit", `{"hours":24.1,"log_date":"2026-08-16"}`, false},
+		{"over column limit", `{"hours":1000,"log_date":"2026-08-16"}`, false},
+	})
+}
+
+func TestCreateLogRequestDate(t *testing.T) {
+	checkBinding[CreateLogRequest](t, []bindCase{
+		{"leap day", `{"hours":1,"log_date":"2028-02-29"}`, true},
+		{"not a leap year", `{"hours":1,"log_date":"2026-02-29"}`, false},
+		{"impossible day", `{"hours":1,"log_date":"2026-02-30"}`, false},
+		{"wrong order", `{"hours":1,"log_date":"16-08-2026"}`, false},
+		{"with time", `{"hours":1,"log_date":"2026-08-16T00:00:00Z"}`, false},
+		{"not a date", `{"hours":1,"log_date":"nope"}`, false},
+		{"missing", `{"hours":1}`, false},
+	})
+}
+
+func TestCreateSkillRequestMaximumTargetHours(t *testing.T) {
+	checkBinding[CreateSkillRequest](t, []bindCase{
+		{"at limit", `{"name":"Go","target_hours":2147483647}`, true},
+		{"over limit", `{"name":"Go","target_hours":2147483648}`, false},
+	})
+}

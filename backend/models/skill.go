@@ -14,7 +14,7 @@ type Skill struct {
 type CreateSkillRequest struct {
 	Name        string `json:"name" binding:"required"`
 	Category    string `json:"category"`
-	TargetHours int    `json:"target_hours" binding:"gte=0"`
+	TargetHours int    `json:"target_hours" binding:"gte=0,lte=2147483647"` // max of the INT column
 }
 
 type LearningLog struct {
@@ -27,9 +27,9 @@ type LearningLog struct {
 }
 
 type CreateLogRequest struct {
-	Hours   float64 `json:"hours" binding:"required,gte=0.1"`
+	Hours   float64 `json:"hours" binding:"required,gte=0.1,lte=24"` // a log covers one day
 	Notes   string  `json:"notes"`
-	LogDate string  `json:"log_date" binding:"required"`
+	LogDate string  `json:"log_date" binding:"required,datetime=2006-01-02"`
 }
 
 type Dashboard struct {
