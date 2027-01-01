@@ -136,7 +136,16 @@ curl -X POST http://localhost/api/skills/1/log \
   -d '{"hours":2.5,"notes":"Deployments and services","log_date":"2026-08-16"}'
 ```
 
-`name` is required on a skill; `hours` and `log_date` are required on a log.
+`name` is required on a skill; `hours` and `log_date` are required on a log. Input outside
+these limits returns `400`:
+
+| Field | Limit |
+|---|---|
+| `name` | 1 to 100 characters |
+| `category` | Up to 50 characters |
+| `target_hours` | 0 to 2147483647 (0 means no goal) |
+| `hours` | 0.1 to 24 per session |
+| `log_date` | A real date, as `YYYY-MM-DD` |
 
 ---
 
@@ -228,7 +237,7 @@ terraform/      EC2, security group, SSH key, cloud-init bootstrap
 
 ## A note on scope
 
-This is teaching code. There is no authentication, no HTTPS, no test suite, and the demo
+This is teaching code. There is no authentication, no HTTPS, only basic validation tests, and the demo
 credentials are in the repo on purpose — every one of those is a deliberate simplification
 so the pipeline stays readable end to end. `DEPLOYMENT.md` §12 lists every decision and
 its rationale. **Don't ship this shape to production**; do understand why each shortcut

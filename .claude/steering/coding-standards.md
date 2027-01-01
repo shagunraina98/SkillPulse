@@ -6,7 +6,7 @@ Taken from the existing code. Match it; do not restyle files you are not changin
 
 - `gofmt` formatting. Imports: standard library first, blank line, then the rest.
 - Handlers are exported functions `VerbNoun(c *gin.Context)`, grouped by resource in `handlers/`.
-- Request bodies get their own `...Request` struct in `models/` with `binding` tags. JSON keys are `snake_case`.
+- Request bodies get their own `...Request` struct in `models/` with `binding` tags. JSON keys are `snake_case`. Limits must match the column in `mysql/init.sql`, so bad input returns 400 rather than a MySQL error.
 - Parse with `c.ShouldBindJSON`; check every error and return straight after writing the response.
 - SQL is raw, with `?` placeholders. **Never** build SQL from input with string formatting.
 - `defer rows.Close()` after every query. Start lists as `[]T{}` so empty results encode as `[]`, not `null`.
@@ -35,7 +35,8 @@ Existing shortcuts not to copy into new code: ignored `Scan` errors in `GetDashb
 ## Testing
 
 - Use the standard `testing` and `net/http/httptest` packages, in `*_test.go` beside the code.
-- Validation failures in `CreateSkill` return before touching the database, so they can be tested with no setup. Start there.
+- Test validation rules with `checkBinding` in `models/skill_test.go`; it needs no database. Cover the value at each limit and just past it.
+- `CreateSkill` rejects bad input before touching the database, so its 400 responses are tested in `handlers/skills_test.go`.
 - Everything else uses the global `database.DB` and needs a real MySQL. A mock library such as sqlmock is a new dependency: ask first.
 - There is no frontend test tooling. Check UI changes in a browser and say what was checked.
 

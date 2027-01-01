@@ -14,11 +14,9 @@
 
 ## Deliberately absent
 
-ORM, migration tool, authentication, HTTPS, linter, test suite, frontend tooling. Each is a dependency or scope decision: ask, do not add it in passing.
+ORM, migration tool, authentication, HTTPS, linter, database tests, frontend tooling. Each is a dependency or scope decision: ask, do not add it in passing.
 
 ## Dependency facts
 
-- **No `go.sum` is committed**, and `go.mod` lists direct dependencies only. The Dockerfile runs `go mod tidy` to fill the gap, so builds need network access and are not fully reproducible.
-- **Approved for v1:** commit `go.sum` (with the matching tidied `go.mod`) in the bug-fix PR, and make the Docker build use it. The Dockerfile must stop running `go mod tidy`, which can rewrite both files; copy them in, run `go mod download`, and build with `-mod=readonly`.
-- Keep the current dependency versions when generating `go.sum`. Upgrades are a separate decision.
-- That PR must also update this section and the `go mod tidy` mentions in CLAUDE.md, structure.md and README.md.
+- `go.mod` and `go.sum` are committed and must stay in step. The Docker build downloads exactly what they list and uses `-mod=readonly`, so it fails if they are missing or out of date.
+- Run `go mod tidy` only as part of an approved dependency change, and commit both files together. Upgrades are a separate decision.

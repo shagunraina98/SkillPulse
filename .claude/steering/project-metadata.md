@@ -16,6 +16,8 @@
 | GET | `/api/dashboard` | 200 | `total_skills`, `total_hours`, `total_logs`, `top_skill` |
 | GET | `/health` | 200 or 503 | Pings the database |
 
+Input limits (anything else returns 400): `name` up to 100 characters, `category` up to 50, `target_hours` 0 to 2147483647, `hours` 0.1 to 24, `log_date` a real `YYYY-MM-DD` date.
+
 `log_date` goes in as `2026-08-16` and comes back as `2026-08-16T00:00:00Z`. There are no update endpoints and no pagination.
 
 ## Data model
@@ -27,15 +29,20 @@ Seed data: 5 skills, 9 logs, 16 hours, top skill Docker.
 
 ## Known issues
 
-Found 2027-01-01. None fixed yet. **v1** rows are approved; **v2** rows are not to be touched in v1. Remove a row in the PR that fixes it.
+Found 2027-01-01. These wait for v2. When one is fixed, move it to the list below.
 
-| # | Phase | Issue | Where | Evidence |
-|---|---|---|---|---|
-| 1 | v1 | A skill name containing `'` (e.g. `O'Reilly`) breaks its Log Session button; a crafted name can run script (stored XSS) | `app.js` `renderSkills` | Syntax error reproduced in Node |
-| 2 | v1 | `top_skill`, also a skill name, is put into `innerHTML` unescaped (stored XSS) | `app.js` `renderStats` | Read from code |
-| 3 | v1 | Negative `hours` on a log are accepted | `models/skill.go` | Reproduced, 201 |
-| 4 | v1 | Invalid `log_date`, or `hours` of 1000, returns 500 with the raw MySQL error instead of 400 | `handlers/logs.go` | Reproduced |
-| 5 | v2 | Dashboard query errors are ignored, so a failure shows as zeros with 200 | `handlers/dashboard.go` | Read from code |
-| 6 | v2 | The log form's default date is UTC, so it can be a day off locally | `app.js` `openLogModal` | Read from code |
-| 7 | v2 | DEPLOYMENT.md section 4 lists a `chapters/` folder that does not exist | `DEPLOYMENT.md` | Checked |
-| 8 | v1 | Negative `target_hours` on a skill is accepted | `models/skill.go` | Reproduced, 201 |
+| # | Issue | Where | Evidence |
+|---|---|---|---|
+| 5 | Dashboard query errors are ignored, so a failure shows as zeros with 200 | `handlers/dashboard.go` | Read from code |
+| 6 | The log form's default date is UTC, so it can be a day off locally | `app.js` `openLogModal` | Read from code |
+| 7 | DEPLOYMENT.md section 4 lists a `chapters/` folder that does not exist | `DEPLOYMENT.md` | Checked |
+
+## Fixed in v1
+
+| # | Issue | Fix |
+|---|---|---|
+| 1 | A skill name containing `'` broke its Log Session button or ran script | Button carries only the skill id; `app.js` looks up the name |
+| 2 | The Top Skill card ran script from a skill name | `escapeHtml` in `renderStats` |
+| 3, 8 | Negative `hours` and `target_hours` were accepted | Minimums in `models/skill.go` |
+| 4 | Invalid `log_date`, or too-large `hours` or `target_hours`, returned 500 | Date format and maximums in `models/skill.go` |
+| 9 | `name` over 100 or `category` over 50 characters returned 500 | Length limits in `models/skill.go` |
