@@ -18,5 +18,6 @@ Thumbs.db
 # Logs
 *.log
 
-#Claude
-CLAUDE.md
+# Claude Code: personal files only (CLAUDE.md and .claude/steering/ are tracked)
+CLAUDE.local.md
+.claude/settings.local.json
