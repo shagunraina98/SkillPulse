@@ -4,8 +4,17 @@ Skill tracker and learning log: Go + Gin API, MySQL, vanilla-JS frontend behind 
 
 ## Current phase
 
-- **v1 (now):** run and verify the existing app from the command line. Fix only what the user approves. No new features.
-- **v2:** not planned yet. Scope is the user's decision once v1 is done; do not build ahead for it.
+Testing the existing app from the command line is done; findings are in project-metadata.md.
+
+- **v1 (now): fix the approved bugs, with tests where possible.** No new features.
+  - Script injection and broken buttons caused by skill names (issues 1 and 2)
+  - Negative `hours` on a log and negative `target_hours` on a skill accepted (issues 3 and 8)
+  - Invalid `log_date` or too-large `hours` returning 500 instead of 400 (issue 4)
+  - Commit `go.sum` and make the Docker build use it
+- **v2 (next): run SkillPulse on a local kind cluster**, reusing `k8s/` from the `gitops` branch. See structure.md. All other known issues wait until v2. Do not start v2 work during v1.
+- **No AWS** in either phase: no EC2, no EKS.
+
+v1 ships as two separate PRs: steering files first, then bug fixes plus `go.sum`. Do not mix them.
 
 ## Working rules
 
@@ -14,7 +23,7 @@ Skill tracker and learning log: Go + Gin API, MySQL, vanilla-JS frontend behind 
 3. **Ask before adding any dependency** (Go module, JS library, framework, container, GitHub Action).
 4. **New behaviour ships with tests.** None exist yet; see coding standards for how to start.
 5. **Do not push to `LondheShubham153/SkillPulse`.** It is the upstream repo. Check `git remote -v` before any push.
-6. **No deployment for now.** Do not run `terraform apply` or `terraform destroy`, or set deploy secrets, unless asked.
+6. **No AWS or remote deployment.** Do not run `terraform apply` or `terraform destroy`, or set deploy secrets, unless asked.
 7. When a change makes README.md, DEPLOYMENT.md or a steering file wrong, update it in the same PR.
 
 ## Everyday commands

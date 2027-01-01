@@ -3,8 +3,9 @@
 | Environment | Runs on | Backend image comes from | Status |
 |---|---|---|---|
 | Local | Docker Compose, http://localhost | Built locally as `local/skillpulse-backend` | In use |
+| Local Kubernetes | kind cluster | Our own images, loaded with `kind load` | Planned for v2 |
 | CI | GitHub Actions, push to `main` | Builds and pushes `:latest` and `:<sha>` | Needs Docker Hub secrets |
-| Production | One EC2 t3.medium, us-west-2 | Pulled from Docker Hub | Not deployed by this user |
+| Production | One EC2 t3.medium, us-west-2 | Pulled from Docker Hub | Out of scope: no AWS |
 
 There is no staging environment.
 

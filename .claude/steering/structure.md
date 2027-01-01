@@ -34,4 +34,12 @@ There is no service or repository layer: handlers contain the SQL. Follow that p
 
 ## The `gitops` branch
 
-Upstream's `gitops` branch is a separate Kubernetes variant (EKS, ArgoCD, Prometheus/Grafana). Its manifests are not on `main`. Do not merge it or copy from it without asking.
+Upstream's `gitops` branch is a separate Kubernetes variant (EKS, ArgoCD, Prometheus/Grafana). Its manifests are not on `main`. Do not merge the branch.
+
+**v2 reuses its `k8s/` folder on a local kind cluster.** Leave `terraform-eks/`, `argocd/` and `observability/` behind unless asked. What to know before planning v2 (read from the manifests, not yet run):
+
+- Deployments use `trainwithshubham/skillpulse-*:latest` with `imagePullPolicy: Always`, so unchanged they run **upstream's images, not our fixed code**. Use our own image names, `kind load docker-image`, and `imagePullPolicy: IfNotPresent`.
+- The frontend runs from an image that contains the static files and nginx config. Its `frontend/Dockerfile` exists only on `gitops` and builds from the repo root.
+- The frontend is a NodePort on 30080. kind needs an `extraPortMappings` entry for it, or use `kubectl port-forward`.
+- MySQL uses `emptyDir`: data is lost and re-seeded whenever its pod is replaced.
+- `k8s/mysql/configmap-init.yaml` is a copy of `mysql/init.sql`. Schema changes must go in both.

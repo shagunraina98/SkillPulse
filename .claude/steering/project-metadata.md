@@ -27,14 +27,15 @@ Seed data: 5 skills, 9 logs, 16 hours, top skill Docker.
 
 ## Known issues
 
-Found 2027-01-01. Not fixed; get approval first, and remove the row when fixed.
+Found 2027-01-01. None fixed yet. **v1** rows are approved; **v2** rows are not to be touched in v1. Remove a row in the PR that fixes it.
 
-| # | Issue | Where | Evidence |
-|---|---|---|---|
-| 1 | A skill name containing `'` (e.g. `O'Reilly`) breaks its Log Session button; a crafted name can run script (stored XSS) | `app.js` `renderSkills` | Syntax error reproduced in Node |
-| 2 | `top_skill` is put into `innerHTML` unescaped (stored XSS) | `app.js` `renderStats` | Read from code |
-| 3 | Negative `hours` and `target_hours` are accepted | `models/skill.go` | Reproduced, 201 |
-| 4 | Invalid `log_date`, or `hours` of 1000, returns 500 with the raw MySQL error instead of 400 | `handlers/logs.go` | Reproduced |
-| 5 | Dashboard query errors are ignored, so a failure shows as zeros with 200 | `handlers/dashboard.go` | Read from code |
-| 6 | The log form's default date is UTC, so it can be a day off locally | `app.js` `openLogModal` | Read from code |
-| 7 | DEPLOYMENT.md section 4 lists a `chapters/` folder that does not exist | `DEPLOYMENT.md` | Checked |
+| # | Phase | Issue | Where | Evidence |
+|---|---|---|---|---|
+| 1 | v1 | A skill name containing `'` (e.g. `O'Reilly`) breaks its Log Session button; a crafted name can run script (stored XSS) | `app.js` `renderSkills` | Syntax error reproduced in Node |
+| 2 | v1 | `top_skill`, also a skill name, is put into `innerHTML` unescaped (stored XSS) | `app.js` `renderStats` | Read from code |
+| 3 | v1 | Negative `hours` on a log are accepted | `models/skill.go` | Reproduced, 201 |
+| 4 | v1 | Invalid `log_date`, or `hours` of 1000, returns 500 with the raw MySQL error instead of 400 | `handlers/logs.go` | Reproduced |
+| 5 | v2 | Dashboard query errors are ignored, so a failure shows as zeros with 200 | `handlers/dashboard.go` | Read from code |
+| 6 | v2 | The log form's default date is UTC, so it can be a day off locally | `app.js` `openLogModal` | Read from code |
+| 7 | v2 | DEPLOYMENT.md section 4 lists a `chapters/` folder that does not exist | `DEPLOYMENT.md` | Checked |
+| 8 | v1 | Negative `target_hours` on a skill is accepted | `models/skill.go` | Reproduced, 201 |
