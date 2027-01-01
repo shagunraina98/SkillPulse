@@ -149,7 +149,7 @@ function renderSkills() {
                     <span>${skill.target_hours > 0 ? skill.target_hours + ' hrs goal' : 'No goal set'}</span>
                 </div>
                 <div class="skill-actions">
-                    <button class="btn btn-primary btn-sm" onclick="openLogModal(${skill.id}, '${escapeHtml(skill.name)}')">
+                    <button class="btn btn-primary btn-sm" data-log-skill-id="${skill.id}">
                         + Log Session
                     </button>
                     <button class="btn btn-danger btn-sm" onclick="handleDelete(${skill.id})">
@@ -160,6 +160,14 @@ function renderSkills() {
         `;
     }).join('');
 }
+
+// Skill names must never be placed in inline handlers, so look the skill up by id
+skillsGrid.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-log-skill-id]');
+    if (!btn) return;
+    const skill = skills.find(s => s.id === Number(btn.dataset.logSkillId));
+    if (skill) openLogModal(skill.id, skill.name);
+});
 
 // Modal Handlers
 function openAddModal() {
