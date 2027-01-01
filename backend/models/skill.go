@@ -14,7 +14,7 @@ type Skill struct {
 type CreateSkillRequest struct {
 	Name        string `json:"name" binding:"required"`
 	Category    string `json:"category"`
-	TargetHours int    `json:"target_hours"`
+	TargetHours int    `json:"target_hours" binding:"gte=0"`
 }
 
 type LearningLog struct {
@@ -27,7 +27,7 @@ type LearningLog struct {
 }
 
 type CreateLogRequest struct {
-	Hours   float64 `json:"hours" binding:"required"`
+	Hours   float64 `json:"hours" binding:"required,gte=0.1"`
 	Notes   string  `json:"notes"`
 	LogDate string  `json:"log_date" binding:"required"`
 }
