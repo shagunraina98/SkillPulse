@@ -114,7 +114,7 @@ function renderStats() {
         </div>
         <div class="stat-card">
             <div class="label">Top Skill</div>
-            <div class="value" style="font-size:1.2rem">${dashboard.top_skill || 'N/A'}</div>
+            <div class="value" style="font-size:1.2rem">${escapeHtml(dashboard.top_skill || 'N/A')}</div>
         </div>
     `;
 }
