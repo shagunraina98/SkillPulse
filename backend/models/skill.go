@@ -12,8 +12,8 @@ type Skill struct {
 }
 
 type CreateSkillRequest struct {
-	Name        string `json:"name" binding:"required"`
-	Category    string `json:"category"`
+	Name        string `json:"name" binding:"required,max=100"`
+	Category    string `json:"category" binding:"max=50"`
 	TargetHours int    `json:"target_hours" binding:"gte=0,lte=2147483647"` // max of the INT column
 }
 

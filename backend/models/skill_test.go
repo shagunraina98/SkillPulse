@@ -1,6 +1,8 @@
 package models
 
 import (
+	"fmt"
+	"strings"
 	"testing"
 
 	"github.com/gin-gonic/gin/binding"
@@ -73,5 +75,18 @@ func TestCreateSkillRequestMaximumTargetHours(t *testing.T) {
 	checkBinding[CreateSkillRequest](t, []bindCase{
 		{"at limit", `{"name":"Go","target_hours":2147483647}`, true},
 		{"over limit", `{"name":"Go","target_hours":2147483648}`, false},
+	})
+}
+
+func TestCreateSkillRequestTextLengths(t *testing.T) {
+	body := func(name, category string) string {
+		return fmt.Sprintf(`{"name":%q,"category":%q}`, name, category)
+	}
+	checkBinding[CreateSkillRequest](t, []bindCase{
+		{"name at limit", body(strings.Repeat("n", 100), ""), true},
+		{"name over limit", body(strings.Repeat("n", 101), ""), false},
+		{"limit counts characters, not bytes", body(strings.Repeat("é", 100), ""), true},
+		{"category at limit", body("Go", strings.Repeat("c", 50)), true},
+		{"category over limit", body("Go", strings.Repeat("c", 51)), false},
 	})
 }
