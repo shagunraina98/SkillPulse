@@ -97,12 +97,10 @@ docker compose up -d --build backend
 
 Don't commit that change — production relies on the image path.
 
-You can also run the API straight on your machine. There's no `go.sum` checked in, so
-resolve dependencies first:
+You can also run the API straight on your machine:
 
 ```bash
 cd backend
-go mod tidy        # generates go.sum — needed for go build / go vet / your editor too
 go run .           # defaults to localhost:3306, so keep the db container up
 ```
 
